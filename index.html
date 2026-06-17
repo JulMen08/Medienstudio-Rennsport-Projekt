@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projektkurs Medienstudio - F1</title>
+    
+    <!--3D Viewer-->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <style>
+        /*Farbschema */
+        :root {
+            --bg-main: #121212;
+            --bg-sidebar: #1a1a1a;
+            --border-color: #2d2d2d;
+            --text-title: #ffffff;
+            --text-body: #a0a0a0;
+            --accent-active: #ffffff;
+            --bg-button: #242424;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-title);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden; /* Scrollverbot */
+        }
+
+        header {
+            padding: 15px 30px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-sidebar);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            margin: 4px 0 0 0;
+            color: var(--text-body);
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            position: relative;
+            height: calc(100vh - 65px);
+        }
+
+        model-viewer {
+            width: 70%;
+            height: 100%;
+            background-color: var(--bg-main);
+            background: radial-gradient(circle at 50% 45%, #262626 0%, var(--bg-main) 75%);
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
+        }
+
+        /* begrenzung */
+        .controls {
+            width: 30%;
+            border-left: 1px solid var(--border-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            background-color: var(--bg-sidebar);
+            box-sizing: border-box;
+            height: 100%;
+        }
+
+        /*boxen */
+        .info-text-box {
+            font-size: 12.5px;
+            color: var(--text-body);
+            line-height: 1.5;
+            margin-bottom: 15px; 
+            background-color: rgba(255, 255, 255, 0.02);
+            padding: 10px 12px;
+            border-radius: 4px;
+            border-left: 2px solid #444444;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-title);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        /*Buttons*/
+        .button-grid-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .design-btn, .anim-btn {
+            background-color: var(--bg-button);
+            color: var(--text-title);
+            border: 1px solid var(--border-color);
+            padding: 10px 12px; 
+            font-size: 12px;
+            font-weight: 500;
+            text-align: left;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .design-btn:hover, .anim-btn:hover {
+            background-color: #2d2d2d;
+            border-color: #555555;
+        }
+
+        .design-btn.active {
+            background-color: #2d2d2d;
+            border-color: var(--accent-active);
+        }
+
+        .color-preview {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .container { flex-direction: column; overflow-y: auto; }
+            model-viewer { width: 100%; height: 45vh; }
+            .controls { width: 100%; height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Formel 1 - Design Konzept</h1>
+        <p>Projektkurs Medienstudio — Abschlusshomepage</p>
+    </header>
+
+    <div class="container">
+        <!-- 3D Modell -->
+        <model-viewer id="f1-model" 
+                      src="modell.gltf" 
+                      alt="F1 3D Modell" 
+                      auto-rotate 
+                      rotation-per-second="8deg"
+                      camera-controls 
+                      shadow-intensity="1.5" 
+                      shadow-softness="0.8"
+                      exposure="1.1"
+                      environment-image="neutral">
+        </model-viewer>
+
+        <div class="controls">
+            
+            <!-- Textfeld 1 -->
+            <div class="section-title">Über das Projekt</div>
+            <div class="info-text-box">
+                Dieses Projekt ist im rahmen des Projektkurses "Medienstudio" entstanden. Unser Ziel war es ein eigenständiges Formel 1 Auto zu kreieren und Designen. 
+            </div>
+            
+            <!-- Lackierungen -->
+            <div class="section-title">Lackierung auswählen</div>
+            <div class="button-grid-split">
+                <button class="design-btn active" onclick="changeTexture('F1_Lackierung_Grün.jpg', this)">
+                    <div class="color-preview" style="background: #107c41;"></div>
+                    Grün
+                </button>
+                
+                <button class="design-btn" onclick="changeTexture('F1_Lackierung_Orange_Schwarz.jpg', this)">
+                    <div class="color-preview" style="background: linear-gradient(135deg, #ff6b00 50%, #111 50%);"></div>
+                    Orange / Schwarz
+                </button>
+                
+                <button class="design-btn" onclick="changeTexture('F1_Lackierung_Rot_Grau.jpg', this)">
+                    <div class="color-preview" style="background: linear-gradient(135deg, #d63031 50%, #7f8c8d 50%);"></div>
+                    Rot / Grau
+                </button>
+                
+                <button class="design-btn" onclick="changeTexture('F1_Lackierung_Rot-Gold.jpg', this)">
+                    <div class="color-preview" style="background: linear-gradient(135deg, #d63031 50%, #c5a059 50%);"></div>
+                    Rot / Gold
+                </button>
+            </div>
+
+            <!-- Textfeld 2 -->
+            <div class="section-title">Design-Inspiration</div>
+            <div class="info-text-box">
+                Dieses Design Konzept kombiniert klassische farben mit Modernen Formen und Rundungen um die verschiedenen Farbkontraste besonders hervor zuheben.
+            </div>
+
+            <!-- Buttons -->
+            <div class="section-title">Aktive Aerodynamik</div>
+            <div class="button-grid-split">
+                <button class="anim-btn" id="btn-aero-1" onclick="controlAnimation('animation', 'btn-aero-1', 'Heck')">
+                    <span>▶ Heckflügel (DRS)</span>
+                </button>
+                
+                <button class="anim-btn" id="btn-aero-2" onclick="controlAnimation('Aktive Aero Front', 'btn-aero-2', 'Front')">
+                    <span>▶ Frontflügel (Aero)</span>
+                </button>
+            </div>
+
+            <!-- Textfeld 3 -->
+            <div class="section-title">Technische Details</div>
+            <div class="info-text-box">
+                Dieses Konzept ist mit dem Programm "Blockbench" entstanden und wurde von uns eigenständig modelliert, designt und animiert. Die animierten Flügelelemente simulieren die Reduzierung des Luftwiderstands auf Geraden sowie die Erhöhung des Anpressdrucks in schnellen Kurvenpassagen.
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let runningAnimId = null;
+
+        async function changeTexture(textureName, buttonElement) {
+            const modelViewer = document.querySelector('#f1-model');
+            if (modelViewer && modelViewer.model) {
+                try {
+                    const texture = await modelViewer.createTexture(textureName);
+                    for (let material of modelViewer.model.materials) {
+                        if (material.pbrMetallicRoughness.baseColorTexture) {
+                            material.pbrMetallicRoughness.baseColorTexture.setTexture(texture);
+                        }
+                    }
+                    document.querySelectorAll('.design-btn').forEach(btn => btn.classList.remove('active'));
+                    buttonElement.classList.add('active');
+                } catch (error) {
+                    console.error("Fehler beim Texturwechsel:", error);
+                    alert("Konnte '" + textureName + "' nicht finden. Bitte Dateiname prüfen!");
+                }
+            }
+        }
+
+        function controlAnimation(animName, buttonId, displayName) {
+            const modelViewer = document.querySelector('#f1-model');
+            const btn = document.getElementById(buttonId);
+
+            if (runningAnimId === buttonId) {
+                modelViewer.pause();
+                runningAnimId = null;
+                btn.innerHTML = "<span>▶ " + displayName + " aktivieren</span>";
+                btn.style.borderColor = "var(--border-color)";
+                btn.style.backgroundColor = "var(--bg-button)";
+            } else {
+                resetAnimButtons();
+                modelViewer.animationName = animName;
+                modelViewer.play();
+                runningAnimId = buttonId;
+
+                btn.innerHTML = "<span>⏸ " + displayName + " stopp</span>";
+                btn.style.borderColor = "#777777";
+                btn.style.backgroundColor = "#2d2d2d";
+            }
+        }
+
+        function resetAnimButtons() {
+            const btn1 = document.getElementById('btn-aero-1');
+            const btn2 = document.getElementById('btn-aero-2');
+            if(btn1) { btn1.innerHTML = "<span>▶ Heckflügel (DRS)</span>"; btn1.style.borderColor = "var(--border-color)"; btn1.style.backgroundColor = "var(--bg-button)"; }
+            if(btn2) { btn2.innerHTML = "<span>▶ Frontflügel (Aero)</span>"; btn2.style.borderColor = "var(--border-color)"; btn2.style.backgroundColor = "var(--bg-button)"; }
+        }
+    </script>
+
+</body>
+</html>
